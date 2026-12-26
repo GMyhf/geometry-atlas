@@ -27,9 +27,8 @@ Geometry Atlas addresses that gap with small, focused scenes. The intended user 
 | Hyperbolic geometry | 1. Three models | Drag one point among the Poincaré disk, Klein disk and upper half-plane while explicit conversion formulas update every coordinate readout and geodesic. |
 | Hyperbolic geometry | 2. Distance, midpoints, and circles | Compare logarithmic distance with Euclidean distance, construct a geometric-mean midpoint, and separate a hyperbolic circle's two centers. |
 | Hyperbolic geometry | 3. Elliptic, parabolic, hyperbolic | Classify standard Möbius isometries by fixed points and follow repeated forward and inverse orbits. |
-| Optional hyperbolic foundation | A world without the parallel postulate | Rotate a diameter through a point in the Poincaré disk and distinguish intersecting, asymptotic and ultraparallel lines. This route remains available outside the three-item core menu. |
 
-A GeoGebra 3D sandbox also supports free equations, a saddle preset and a cone preset. Eight lessons include a self-hosted **2–3 minute MP4** with English narration, a default Simplified Chinese WebVTT subtitle track, a poster and an expandable bilingual transcript: all four projective lessons, the three core hyperbolic lessons, and the optional foundation.
+A GeoGebra 3D sandbox also supports free equations, a saddle preset and a cone preset. Eight lessons include a self-hosted **2–3 minute MP4** with English narration, a default Simplified Chinese WebVTT subtitle track, a poster and an expandable bilingual transcript: all four projective lessons and all four hyperbolic routes.
 
 ## 2. Course knowledge and core design
 
@@ -142,7 +141,7 @@ npx playwright install chromium   # first test run only
 npm run test:e2e
 ```
 
-**Actual result:** **26 browser tests passed**. They fresh-load all eleven lessons and verify that each contains two exercises, check the numbered ten-lesson core menu and separate optional foundation, navigate all routes, exercise diagonalization, drag points, test vertical parallels, switch affine conic views, verify the harmonic cross-ratio preset, check both incorrect and correct exercise feedback, enable both ruling families on two quadrics, and step through all three projective-plane construction models. Hyperbolic tests cover all line relations, model conversion, distance/midpoint/circle readouts, isometry fixed points and translation length. Video tests verify all eight MP4 and VTT responses, default Chinese tracks, actual playback, 120–180 second durations and active subtitle cues. A 390-pixel mobile test checks all eight video lessons for horizontal overflow, Canvas/video sizing, transcripts and exercise feedback. Tests also fail on uncaught browser exceptions.
+**Actual result:** **26 browser tests passed**. They fresh-load all eleven registered lessons and verify that each contains two exercises, check the numbered ten-lesson core menu and absence of an optional-foundation link, navigate all routes, exercise diagonalization, drag points, test vertical parallels, switch affine conic views, verify the harmonic cross-ratio preset, check both incorrect and correct exercise feedback, enable both ruling families on two quadrics, and step through all three projective-plane construction models. Hyperbolic tests cover all line relations, model conversion, distance/midpoint/circle readouts, isometry fixed points and translation length. Video tests verify all eight MP4 and VTT responses, default Chinese tracks, actual playback, 120–180 second durations and active subtitle cues. A 390-pixel mobile test checks all eight video lessons for horizontal overflow, Canvas/video sizing, transcripts and exercise feedback. Tests also fail on uncaught browser exceptions.
 
 ### Screenshots
 

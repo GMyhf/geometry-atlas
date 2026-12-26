@@ -16,8 +16,8 @@ export default function Home() {
             <span className="italic text-accent">made visible.</span>
           </h1>
           <p className="mt-6 max-w-xl text-[15px] leading-7 text-soft">
-            Ten core lessons and one optional foundation across three geometries. Build coordinates
-            before exploring the projective plane, its invariant, and its conics — then compare
+            Ten core lessons across three geometries. Build coordinates before exploring the
+            projective plane, its invariant, and its conics — then compare
             hyperbolic models, distances, and isometries with interactive scenes and bilingual video guides.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -73,15 +73,6 @@ export default function Home() {
                     </Link>
                   ))}
                 </div>
-                {track.id === 'hyperbolic' && (
-                  <Link
-                    to="/lesson/hyperbolic-lines"
-                    className="mt-3 block rounded-lg border border-dashed border-line px-3 py-2.5 text-xs leading-5 text-soft transition hover:border-rust/50 hover:text-ink"
-                  >
-                    <span className="font-mono uppercase tracking-wide text-rust">Optional foundation</span>
-                    <span className="mt-1 block">A world without the parallel postulate →</span>
-                  </Link>
-                )}
               </div>
             </div>
           );

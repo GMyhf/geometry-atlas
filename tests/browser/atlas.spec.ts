@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { VIDEO_GUIDES } from '../../src/data/videoGuides';
 
 const lessons = [
   ['quadrics', 'Quadric surfaces'],
@@ -43,12 +44,12 @@ for (const [route, title] of lessons) {
   });
 }
 
-test('home lists ten core lessons in order plus the optional hyperbolic foundation', async ({ page }) => {
+test('home lists ten core lessons without an optional hyperbolic foundation', async ({ page }) => {
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto('/');
-  await expect(page.getByText(/Ten core lessons and one optional foundation/)).toBeVisible();
-  for (const [route] of lessons) {
+  await expect(page.getByText(/Ten core lessons across three geometries/)).toBeVisible();
+  for (const [route] of lessons.filter(([route]) => route !== 'hyperbolic-lines')) {
     await expect(page.locator(`a[href="#/lesson/${route}"]`).last()).toBeVisible();
   }
   const projective = page.getByTestId('track-projective').getByTestId('core-lessons').getByRole('link');
@@ -62,7 +63,8 @@ test('home lists ten core lessons in order plus the optional hyperbolic foundati
   for (const [index, route] of ['hyperbolic-models', 'hyperbolic-distance', 'hyperbolic-isometries'].entries()) {
     await expect(hyperbolicCore.nth(index)).toHaveAttribute('href', `#/lesson/${route}`);
   }
-  await expect(hyperbolic.getByText('Optional foundation', { exact: false })).toBeVisible();
+  await expect(hyperbolic.getByText('Optional foundation', { exact: false })).toHaveCount(0);
+  await expect(hyperbolic.locator('a[href="#/lesson/hyperbolic-lines"]')).toHaveCount(0);
   await page.getByRole('link', { name: /Diagonalize a conic Rotate axes/ }).click();
   await expect(page).toHaveURL(/diagonalize-conic/);
   await expect(page.getByRole('heading', { level: 1, name: 'Diagonalize a conic' })).toBeVisible();
@@ -215,6 +217,8 @@ test('all eight video lessons bundle MP4 media and default Chinese subtitles', a
     const response = await page.request.get(`/videos/${route}.zh.vtt`);
     expect(response.status()).toBe(200);
     expect(await response.text()).toContain('WEBVTT');
+    await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.textTracks[0].cues?.length ?? 0))
+      .toBe(VIDEO_GUIDES[route].chinese.length);
     const videoResponse = await page.request.get(`/videos/${route}.mp4`);
     expect(videoResponse.status()).toBe(200);
     expect(videoResponse.headers()['content-type']).toContain('video/mp4');
@@ -231,7 +235,9 @@ test('all narrations play for 2–3 minutes and activate Chinese subtitle cues',
     });
     await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.3);
     await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.textTracks[0].activeCues?.length ?? 0)).toBeGreaterThan(0);
-    expect(await video.evaluate((element: HTMLVideoElement) => element.textTracks[0].mode)).toBe('showing');
+    expect(await video.evaluate((element: HTMLVideoElement) => element.textTracks[0].mode)).toBe('hidden');
+    const activeCaption = await video.evaluate((element: HTMLVideoElement) => element.textTracks[0].activeCues?.[0]?.text ?? '');
+    await expect(page.getByTestId(`subtitle-${route}`)).toHaveText(activeCaption);
     expect(await video.evaluate((element: HTMLVideoElement) => element.duration)).toBeGreaterThanOrEqual(120);
     expect(await video.evaluate((element: HTMLVideoElement) => element.duration)).toBeLessThanOrEqual(180);
     await video.evaluate((element: HTMLVideoElement) => element.pause());
